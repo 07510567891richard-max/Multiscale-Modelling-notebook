@@ -1,36 +1,49 @@
-# Multiscale Modelling Notebook
+# PEBBLE Multiscale Neuro Tutorial
 
-This repository contains a small notebook-style Python exploration for understanding multiscale modelling ideas through neuronal dynamics. The current scripts focus on the classical Hodgkin-Huxley neuron model, varying the sodium activation exponent `p_m` and potassium activation exponent `p_n`, then comparing how those choices affect action potential timing, spike count, recovery, energy-like current cost, and robustness to noisy input.
+This repository contains `PEBBLE_multiscale_neuro_tutorial_beta.ipynb`, an interactive notebook tutorial titled **When is firing rate enough?**
 
-## Files
+The tutorial introduces multiscale modelling through two linked examples:
 
-- `HH exponent control.py`: baseline Hodgkin-Huxley simulation with plots for voltage, gating variables, input current, and exponent sweeps.
-- `HH exponent control scoring.py`: adds current tracking and a simple design score for comparing exponent choices.
-- `HH exponent control design space.py`: expands the analysis into design-space metrics, heatmaps, trade-off plots, noisy-current tests, and Pareto-style comparisons.
-- `fruits.txt`: a simple text file used during Git practice.
+- Michaelis-Menten kinetics, showing how a fast intermediate can be removed to produce a simpler model.
+- A neuron-to-gene-expression model, showing when spike timing can or cannot be compressed into a firing-rate description.
 
-## Setup
+## What You Will Learn
 
-Create and activate a Python environment, then install the dependencies:
+The notebook is designed to help you:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+- Understand when a reduced model preserves the important behaviour of a larger system.
+- Explore what information is lost when fast dynamics are averaged away.
+- Compare spike timing, calcium dynamics, and downstream gene-expression readouts.
+- Use interactive experiments to test when firing rate is an adequate summary and when precise spike timing matters.
 
-## Usage
+## How To Use It
 
-Run one of the scripts from the repository folder:
+Open the notebook in JupyterLab, Jupyter Notebook, VS Code, or another notebook environment:
 
 ```bash
-python "HH exponent control.py"
-python "HH exponent control scoring.py"
-python "HH exponent control design space.py"
+jupyter lab PEBBLE_multiscale_neuro_tutorial_beta.ipynb
 ```
 
-The scripts display plots with Matplotlib. The design-space script is the most complete version and is the best starting point for comparing parameter choices.
+Run the cells from top to bottom. Some sections use interactive widgets, so if a slider or control appears, adjust it and rerun nearby cells to explore how the model changes.
 
-## Notes
+## Python Dependencies
 
-The model uses standard Hodgkin-Huxley rate equations and explores exponent changes as a design parameter. The scoring and energy measures are simple exploratory proxies, not experimentally calibrated biological cost functions.
+The notebook uses:
+
+- `numpy`
+- `scipy`
+- `matplotlib`
+- `ipywidgets`
+
+If needed, install them with:
+
+```bash
+pip install numpy scipy matplotlib ipywidgets jupyterlab
+```
+
+## Notebook Structure
+
+- **Part 1: Michaelis-Menten** explores removing a fast intermediate.
+- **Part 2: From spikes to gene expression** connects neuronal spike trains to calcium and gene-expression dynamics.
+- **Guided challenges** ask you to tune the model so it ignores spike timing, behaves like a burst detector, and reveals where reduced modelling fails.
+- **Final synthesis** compares the same modelling logic across enzyme kinetics and neuronal signalling.
