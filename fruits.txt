@@ -1,5 +1,4 @@
 apple!
 orange!
 watermelon
-mango
 lychee
