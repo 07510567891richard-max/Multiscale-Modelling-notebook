@@ -1,5 +1,6 @@
-apple!
-orange!
+apple
+orange
 watermelon
 lychee
 durian
+strawberry
