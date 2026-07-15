@@ -1,6 +1,6 @@
-# Hodgkin-Huxley Exponent Control
+# Multiscale Modelling Notebook
 
-This repository contains a small notebook-style Python exploration of the classical Hodgkin-Huxley neuron model. The scripts vary the sodium activation exponent `p_m` and potassium activation exponent `p_n`, then compare how those choices affect action potential timing, spike count, recovery, energy-like current cost, and robustness to noisy input.
+This repository contains a small notebook-style Python exploration for understanding multiscale modelling ideas through neuronal dynamics. The current scripts focus on the classical Hodgkin-Huxley neuron model, varying the sodium activation exponent `p_m` and potassium activation exponent `p_n`, then comparing how those choices affect action potential timing, spike count, recovery, energy-like current cost, and robustness to noisy input.
 
 ## Files
 
